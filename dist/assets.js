@@ -33,8 +33,11 @@ export async function fetchBytes(url, opts = {}) {
     const cacheName = opts.cacheName === undefined ? DEFAULT_CACHE : opts.cacheName;
     const cache = cacheName && typeof caches !== 'undefined' ? await caches.open(cacheName).catch(() => null) : null;
     const hit = await cache?.match(url);
-    if (hit)
-        return readBody(hit, url, opts.onProgress);
+    if (hit) { // report a cache hit at once, so a progress bar does not look like a download
+        const bytes = new Uint8Array(await hit.arrayBuffer());
+        opts.onProgress?.({ url, loaded: bytes.length, total: bytes.length });
+        return bytes;
+    }
     const res = await doFetch(url);
     if (!res.ok)
         throw new Error(`${url}: HTTP ${res.status}`);
