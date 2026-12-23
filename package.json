@@ -1,0 +1,43 @@
+{
+  "name": "kitten-tts-web",
+  "version": "0.1.0",
+  "description": "Unofficial browser port of KittenML Kitten TTS 2 pico/nano (English)",
+  "type": "module",
+  "license": "Apache-2.0 AND LGPL-2.1-or-later",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./engine": {
+      "types": "./dist/engine.d.ts",
+      "default": "./dist/engine.js"
+    },
+    "./worker": "./dist/worker.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "NOTICE",
+    "licenses"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "assets": "python scripts/build_assets.py && python scripts/export_spacy.py",
+    "test": "npm run build && node test/phonemes.test.mjs && node test/bart.test.mjs && node test/audio.test.mjs",
+    "test:browser": "npm run build && node test/browser.test.mjs",
+    "serve": "node test/serve.mjs 8080"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "onnxruntime-node": "1.31.1",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2"
+  }
+}
