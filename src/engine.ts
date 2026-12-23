@@ -26,6 +26,8 @@ export interface EngineOptions extends FetchOptions {
   hub?: string;
   /** URL of this package's assets/ directory. */
   assets?: string;
+  /** URL of a .npz with only the voices you use (see scripts/voice_pack.py); default: the repo's voices_en.npz, all voices. */
+  voicePack?: string;
   sessionOptions?: Ort.InferenceSession.SessionOptions;
 }
 
@@ -75,7 +77,7 @@ export class KittenEngine {
     this.vocab = vocab;
     this.packs = packs;
     this.frontend = frontend;
-    this.voices = cfg.voices['en'] ?? [];
+    this.voices = (cfg.voices['en'] ?? []).filter((v) => packs.has(v.key)); // only those in the voice pack
     this.sampleRate = cfg.sample_rate ?? SAMPLE_RATE;
   }
 
@@ -96,7 +98,7 @@ export class KittenEngine {
     if (!file) throw new Error(`kitten-tts-2-${model} has no ${weights} weights`);
     const [modelBytes, packs, frontend] = await Promise.all([
       get(repo + file),
-      get(repo + en.voices).then(parseNpz),
+      get(opts.voicePack ?? repo + en.voices).then(parseNpz),
       loadEnglishFrontend(get, { assets, bart: repo + 'g2p/g2p_bart_en_us/' }, vocab),
     ]);
     const session = await ort.InferenceSession.create(modelBytes, opts.sessionOptions);

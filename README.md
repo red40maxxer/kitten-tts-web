@@ -37,6 +37,8 @@ Options for `load`:
 - `ortUrl`: defaults to onnxruntime-web 1.31.1 on jsDelivr.
 - `hub`: defaults to `https://huggingface.co`.
 - `assets`: defaults to this package's `assets/`.
+- `voicePack`: URL of a `.npz` with only the voices you use, made with
+  `python scripts/voice_pack.py pico otis.npz otis` (0.5 MB per voice instead of all of them).
 - `cacheName`: `null` turns off caching.
 
 Options for `stream`/`generate`:
@@ -51,10 +53,10 @@ Options for `stream`/`generate`:
 
 - Fetched from Hugging Face:
   - model: pico 4.0 MB (int4) / 8.0 MB (int8); nano 8.8 MB / 17.4 MB
-  - voices: 2.1 MB (pico) / 5.2 MB (nano)
+  - voices: 2.1 MB (pico) / 5.2 MB (nano), or 0.5 MB per voice with `voicePack`
   - BART G2P: 3.0 MB, loaded only for words missing from every lexicon
 - onnxruntime-web WASM: 14.8 MB
-- Committed in `assets/`: 5.4 MB in total (`npm run assets` rebuilds them; needs Python with
+- Committed in `assets/`: 3.8 MB in total (`npm run assets` rebuilds them; needs Python with
   misaki 0.9.4 and spaCy en_core_web_sm 3.8.0).
 
 ## Limitations

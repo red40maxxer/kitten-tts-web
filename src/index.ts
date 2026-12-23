@@ -57,7 +57,7 @@ export class KittenTTS {
   static load(opts: KittenLoadOptions = {}): Promise<KittenTTS> {
     const { onProgress, workerUrl, ...rest } = opts;
     // the worker resolves URLs against its own location, so resolve relative ones against the page here
-    for (const k of ['ortUrl', 'hub', 'assets'] as const) if (rest[k]) rest[k] = new URL(rest[k], location.href).href;
+    for (const k of ['ortUrl', 'hub', 'assets', 'voicePack'] as const) if (rest[k]) rest[k] = new URL(rest[k], location.href).href;
     const worker = new Worker(workerUrl ?? new URL('./worker.js', import.meta.url), { type: 'module' });
     return new Promise((resolve, reject) => {
       worker.onerror = (e) => {

@@ -21,6 +21,8 @@ export interface EngineOptions extends FetchOptions {
     hub?: string;
     /** URL of this package's assets/ directory. */
     assets?: string;
+    /** URL of a .npz with only the voices you use (see scripts/voice_pack.py); default: the repo's voices_en.npz, all voices. */
+    voicePack?: string;
     sessionOptions?: Ort.InferenceSession.SessionOptions;
 }
 export interface SpeakOptions {
