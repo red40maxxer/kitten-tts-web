@@ -1,0 +1,379 @@
+# dev set: used while porting (tuning the tokenizer / tagger rules)
+I need water.
+My pain is a seven out of ten.
+Please call my wife.
+Can you help me sit up?
+I'm cold, could I have another blanket?
+Where is the bathroom?
+Thank you so much.
+I can't talk right now, my throat hurts.
+Yes.
+No.
+Maybe later.
+I need to use the restroom.
+Could you turn the lights off, please?
+I'm hungry.
+I'd like some soup and crackers.
+When is the doctor coming?
+Dr. Smith said I could go home on Friday.
+My appointment is at 3:45pm on 2026-10-13.
+It cost $5.99 at the store.
+She owes me $1,250.
+The bill was $24.5B last year.
+I live on St. Paul St.
+I live at 221B Baker Street.
+Call 555-0123 ext. 42.
+My number is (416) 555-0199.
+Take two tablets every 6 hours.
+I took 500mg of Tylenol at 9am.
+My temperature is 101.3°F.
+It's -3°C outside today.
+I weigh 72kg.
+He ran 5km in 22min.
+The meeting is on Mon. at 10:30.
+I was born on 3/14/1985.
+The 3rd of May, 1999 was a good day.
+Read pages 10-15 before class.
+I read that book last year.
+I will read it tomorrow.
+Do you live near here?
+The concert was live.
+Lead is a heavy metal.
+She will lead the team.
+I used to play the piano.
+I used the computer yesterday.
+The wind is strong today.
+Please close the door.
+The store is close to my house.
+I object to that.
+That's a strange object.
+Give me a minute.
+The difference is minute.
+I wound the bandage around my arm.
+The wound is healing well.
+He shed a tear.
+Don't tear the paper.
+Please record this for me.
+I broke the world record.
+I want to present my idea.
+Thank you for the present.
+Who is it?
+What time is it?
+It's ten o'clock.
+I don't know.
+I didn't sleep well last night.
+We're going to be late.
+They've already left.
+You'll be fine.
+He's at work.
+She'd rather stay home.
+Let's go outside.
+Wouldn't it be nice?
+I love you.
+I'm sorry, I didn't mean that.
+That is not what I said.
+I think that he is right.
+This is the book that I wanted.
+I need that.
+Turn up the volume.
+Turn it down a little.
+Please speak more slowly.
+Can you repeat that?
+I'm allergic to penicillin.
+I have diabetes and high blood pressure.
+My chest feels tight.
+I feel dizzy and nauseous.
+I'm having trouble breathing.
+My left leg is numb.
+Please call 911.
+I need my inhaler.
+The nurse gave me ibuprofen.
+My blood sugar is low.
+Can I have some ice chips?
+I want to sit by the window.
+Kevin and Paul are coming over.
+Diego brought tacos.
+Siobhan visited from Dublin.
+Nguyen works at the hospital.
+Aaliyah called this morning.
+Mr. and Mrs. Johnson are here.
+Prof. Klein teaches chemistry.
+The U.S. economy grew by 2.5%.
+NASA launched a new rocket.
+The ICU is on the third floor.
+I had an MRI and a CT scan.
+My IV is beeping.
+The FBI and the CIA were involved.
+I work at IBM.
+Send it to me via email.
+Visit https://example.com for details.
+My email is john.doe@example.com.
+e.g. apples, i.e. fruit, etc.
+It was the 21st century.
+He finished 2nd in the race.
+Chapter IV begins here.
+World War II ended in 1945.
+The year 2000 was a leap year.
+In 2005 I moved to Toronto.
+The population is 1,234,567.
+About 3/4 of the patients improved.
+Version 2.0.1 fixes the bug.
+It's 50% off today.
+Salt & pepper, please.
+I scored 10/10 on the test.
+Wait... what did you say?
+Hello! How are you?
+Stop!
+Oh no, not again.
+Hmm, I'm not sure.
+Ouch, that hurts!
+"I'm fine," she said.
+He said, "Let's go."
+I'm tired - really tired.
+I want pizza; she wants pasta.
+Is it ready yet?
+Are you okay?
+OK, let's do it.
+Alright, see you tomorrow.
+Good morning, everyone.
+Good night, sweetheart.
+Happy birthday!
+Merry Christmas and happy new year.
+I'm so proud of you.
+Can you bring my glasses?
+Where are my keys?
+I left my phone in the car.
+The TV is too loud.
+Please change the channel.
+I'd like to watch the news.
+What's the weather like?
+It's raining cats and dogs.
+I'm going to the café.
+The naïve résumé was submitted.
+I need a well-known specialist.
+My mother-in-law is visiting.
+It's a state-of-the-art facility.
+This is a twenty-four-hour pharmacy.
+We're open 24/7.
+The shop opens at 9 AM and closes at 5 PM.
+I'll be there at 7:05.
+Meet me at 14:30 tomorrow.
+The train leaves at 12:00.
+It's 0:15 and I can't sleep.
+My flight AA1234 departs at 6:40 a.m.
+Gate B12 is closed.
+Room 305 please.
+I live in apartment 4B.
+My PIN is 0427.
+The code is 1-2-3-4.
+He's 6 ft tall.
+The box weighs 15 lbs.
+Pour 250ml of water.
+The file is 3.5GB.
+It's 2.4GHz.
+Drive at 60 mph.
+I've been waiting for 2 hrs.
+It happened in the 1990s.
+The '80s were fun.
+Rock 'n' roll never dies.
+I don't wanna go.
+I'm gonna be late.
+Y'all come back now.
+Ma'am, can you help me?
+That's my dog's bone.
+The dogs' toys are everywhere.
+James's car is red.
+It's its own problem.
+Their house is over there.
+They're on their way.
+I'll have the steak, please.
+Would you like some tea?
+I prefer coffee with milk.
+The soup is too hot.
+Can I get the check?
+How much does it cost?
+It costs twenty dollars.
+I have 3 kids and 2 dogs.
+She has 101 dalmatians.
+He was born in 1066.
+Interest rates rose to 5.25 percent.
+The temperature dropped 10 degrees.
+I need to charge my phone.
+The battery is at 15%.
+My password is incorrect.
+Let me log in first.
+Come in, the door is open.
+He gave in to the pressure.
+I'm in pain.
+I'm in the kitchen.
+Put it in the box.
+Stand by the door.
+She walked by.
+Go by bus.
+The wind blew the leaves away.
+Wind the clock before bed.
+Does the bus stop here?
+The does ran into the forest.
+The bass was too loud.
+He caught a bass.
+I'm content with my life.
+The content is great.
+Don't desert me.
+The desert is hot.
+I refuse to go.
+Take out the refuse.
+Keep them separate.
+We need to separate the files.
+Please estimate the cost.
+The estimate was too high.
+I'll use the pen.
+What's the use?
+I'll house them for the night.
+The house is big.
+Excuse me.
+That's no excuse.
+I can do it.
+Can I go?
+I will.
+Will you?
+Yes, I would.
+It has been a long day.
+I have.
+This is it.
+Is this yours?
+These are mine.
+I want those.
+Are there any left?
+There.
+Thou art wise.
+He has a cold.
+I've got a headache.
+Get out!
+I got it.
+She is gone.
+I'm through.
+Walk through the door.
+The quick brown fox jumps over the lazy dog.
+She sells seashells by the seashore.
+Peter Piper picked a peck of pickled peppers.
+To be or not to be, that is the question.
+All that glitters is not gold.
+A picture is worth a thousand words.
+Actions speak louder than words.
+Better late than never.
+The early bird catches the worm.
+I am not a robot.
+I am here.
+Am I late?
+An apple a day keeps the doctor away.
+A is for apple.
+The letter A comes first.
+Vitamin A is good for you.
+I got an A on the test.
+Plan B is better.
+Type O blood is common.
+Turn left at the light.
+I left early.
+I'm feeling much better today.
+I'm worse than yesterday.
+The medicine isn't working.
+Can you adjust my pillow?
+I need help getting up.
+Please don't leave me alone.
+When can I eat?
+Is my family here?
+Tell them I love them.
+I'm scared.
+I'm okay, don't worry.
+What did the doctor say?
+How long will I be here?
+I want to go home.
+Can you open the window?
+It's stuffy in here.
+Could I get a glass of orange juice?
+No sugar, please.
+I'm vegetarian.
+I can't swallow pills.
+Can it be crushed?
+My hearing aid is broken.
+I can't hear you.
+Please write it down.
+I need my reading glasses.
+Turn on the fan.
+Please lower the bed.
+Raise my head a bit.
+My back hurts.
+On a scale of 1 to 10, it's an 8.
+It started 3 days ago.
+I've had this cough since Tuesday.
+It gets worse at night.
+I took my pills at 8:00.
+The pharmacy closes at 6 p.m.
+Refill my prescription, please.
+I need 30 tablets.
+Take 1 pill twice a day.
+Dose: 5 mg every 4 hrs.
+Ask for Dr. Patel.
+Nurse Ratched is on duty.
+Mrs. O'Brien is in room 12.
+Mr. McDonald is my neighbor.
+Jean-Luc Picard is a captain.
+Zoë and Chloë are twins.
+Søren lives in Copenhagen.
+I met Xiomara at the gym.
+Krzysztof fixed my car.
+Thandiwe is a doctor.
+Okonkwo wrote a book.
+Lakshmi cooked dinner.
+Giuseppe plays the accordion.
+Bartholomew is a long name.
+Supercalifragilisticexpialidocious!
+The antidisestablishmentarianism debate continues.
+Pneumonoultramicroscopicsilicovolcanoconiosis is a lung disease.
+I googled it.
+She texted me.
+We zoomed yesterday.
+It's an iPhone.
+I use WiFi at home.
+Bluetooth is off.
+My laptop's screen cracked.
+PDF files are fine.
+Send me a GIF.
+LOL, that's funny.
+OMG!
+BTW, I'm leaving.
+ASAP, please.
+FYI, the meeting moved.
+RSVP by Friday.
+P.S. I love you.
+Q&A starts at noon.
+AT&T is my carrier.
+I bought it on Amazon.
+Netflix and chill.
+COVID-19 changed everything.
+I got my flu shot.
+Ebola is dangerous.
+H2O is water.
+CO2 levels are rising.
+The PH is 7.
+It's 98.6 degrees.
+My BMI is 24.
+I walk 10,000 steps a day.
+He's 85 years old.
+She turned 100 today.
+I'm 32.
+Born 12/25/1990.
+Due 01/05/24.
+Est. 1850.
+Approx. 20 minutes.
+No. 5 is my favorite.
+Fig. 3 shows the results.
+Vol. 2 is out.
+The CEO resigned.
+Our dept. is small.
+Inc. and Ltd. companies.
+Jr. and Sr. are here.
+Mt. Everest is tall.
+Ave. Q is a musical.
+I live on Elm Rd.
+Sunset Blvd. is famous.

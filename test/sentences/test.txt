@@ -1,0 +1,372 @@
+# held-out set: written after the port was done, not used for tuning
+Could you please get the nurse?
+I need more pain medication.
+My pain is about a four right now.
+It hurts when I breathe in.
+I feel nauseous after lunch.
+I'm thirsty, can I have some water with ice?
+Please don't turn off the light.
+I can't feel my toes.
+The pain is sharp, not dull.
+It's a throbbing pain behind my eyes.
+I've been coughing all night.
+I'd like to brush my teeth.
+Can someone help me to the toilet?
+Please help me roll over.
+My mouth is dry.
+I'm too hot, please open a window.
+I'm freezing.
+Is it time for my medicine yet?
+What medicine is this?
+I don't want any visitors today.
+I want to see my kids.
+Please tell my husband I'm awake.
+Call my daughter, her number is in my phone.
+Where's my wallet?
+I need my glasses, they're on the table.
+Can you charge my phone?
+I'd like the window shade down.
+Please speak up, I'm hard of hearing.
+Yes, please.
+No, thank you.
+Not now.
+Later, maybe.
+I'm fine, thanks.
+I'm not okay.
+Help!
+Stop, that hurts!
+Wait a second.
+Hold on.
+One moment, please.
+I understand.
+I don't understand.
+Can you explain that again?
+Write it down for me, please.
+How long until the surgery?
+When can I go home?
+Am I going to be okay?
+What are the side effects?
+Is this normal?
+How much longer?
+Who's my doctor today?
+Thank you for everything.
+You've been very kind.
+I appreciate your help.
+Sorry to bother you.
+Excuse me, nurse.
+I'm allergic to latex and sulfa drugs.
+I take metformin and lisinopril.
+I had a stroke in 2019.
+I've had two heart attacks.
+I'm diabetic.
+I have asthma.
+My blood type is O negative.
+I'm on blood thinners.
+My last dose was at 6:15 this morning.
+I was given 2 mg of morphine.
+My oxygen is at 94%.
+My heart rate is 110.
+Blood pressure was 140/90.
+I weigh about 160 lbs.
+I'm 5 ft 8 in tall.
+The IV hurts.
+My catheter is uncomfortable.
+The bandage is too tight.
+My incision is itchy.
+There's blood on the sheet.
+I think I'm going to throw up.
+I feel faint.
+My chest hurts on the left side.
+My arm feels weak.
+I have a migraine.
+I haven't slept in two days.
+I'm anxious.
+I'm feeling depressed.
+Can I talk to a chaplain?
+I'd like to see a social worker.
+Please call Dr. Nguyen.
+Dr. O'Connor said I'd be discharged tomorrow.
+Ask Dr. Fitzgerald-Smith about my results.
+Nurse Jackie gave me Tylenol.
+Is Mrs. Abernathy still here?
+Mr. Kowalski is my roommate.
+My son Jamal is flying in from Atlanta.
+My granddaughter Priya is visiting.
+Tell Mohammed I said hello.
+Esperanza is my caregiver.
+Ngozi will bring my clothes.
+Xavier is picking me up.
+Bjorn and Ingrid are my neighbors.
+My wife's name is Margaret.
+My brother Tomasz lives in Chicago.
+Kenji called earlier.
+Is Aoife coming today?
+Ask Siddharth to bring my charger.
+Tell Guadalupe thank you.
+My cat is named Mr. Whiskers.
+I live at 42 Wallaby Way, Sydney.
+My address is 1600 Pennsylvania Ave.
+I'm in room 3B.
+Bed number 12, please.
+The appointment is on Jan. 5th at 2:30 p.m.
+My birthday is October 3rd.
+I was born in 1948.
+Today is Wednesday, March 12, 2025.
+It's 11:59 PM.
+Wake me at 7 AM.
+The game starts at 8 o'clock.
+We'll meet at noon.
+It took 45 minutes.
+I waited 3 hours in the ER.
+It's been 2 weeks since the accident.
+That was 20 years ago.
+I paid $45.50 for parking.
+The copay is $20.
+The bill is over $10,000!
+Insurance covers 80%.
+It costs £15 in London.
+That's €30.
+About $3.2M was raised.
+I owe her 5 bucks.
+Add 1/2 cup of sugar.
+Take 1/4 of a pill.
+Mix 2/3 of the flour.
+The score was 3-2.
+Pages 100-120 are missing.
+Call 1-800-555-0199.
+Text me at 647-555-0182.
+My extension is ext. 304.
+The code is 4471.
+Flight UA 857 is delayed.
+Gate C22, seat 14A.
+Highway 401 is busy.
+Turn left on Main St. and right on Oak Ave.
+St. Michael's Hospital is downtown.
+He lives on 5th Ave.
+Mt. Sinai is a big hospital.
+I graduated from MIT.
+She works for the WHO.
+The CDC issued a warning.
+I need an EKG.
+Get me an X-ray.
+My CBC results came back.
+The ENT doctor is here.
+Do I need a COVID test?
+I have an HMO plan.
+Is the ATM nearby?
+I'm a big NFL fan.
+We watched the NBA finals.
+The UK and the EU signed a deal.
+I'm from the USA.
+He's in the US Navy.
+I studied at UCLA.
+Hi!
+Hey there.
+Good afternoon.
+Bye-bye.
+See you soon!
+Take care.
+Love you, mom.
+Miss you guys.
+Congratulations!
+Well done.
+That's great news!
+Oh my goodness.
+Ugh, not again.
+Wow, really?
+Huh?
+Okay, sounds good.
+Sure, why not?
+Absolutely.
+Never mind.
+Forget it.
+It doesn't matter.
+I don't care.
+Whatever you think is best.
+Let me think about it.
+I'm not sure yet.
+Probably.
+Definitely not.
+I'll try.
+I can't, sorry.
+Maybe tomorrow.
+Can we talk later?
+I'm tired, I need to rest.
+Please let me sleep.
+Turn the TV off.
+Change it to channel 5.
+Can you put on some music?
+I'd like to listen to jazz.
+Read me the news.
+What's the score?
+Who won the game last night?
+Did the Leafs win?
+I love the Beatles.
+Play some Beethoven.
+Have you seen the new Star Wars movie?
+I'm reading a book by Agatha Christie.
+My favorite author is Tolstoy.
+I'll read it to you later.
+She read the letter aloud.
+He has read every book in the library.
+I live in Toronto.
+The show was broadcast live.
+Lead the way.
+The pencil lead broke.
+I object!
+What is that object?
+Please record my vitals.
+That's a record high.
+The present situation is bad.
+They will present the award.
+It's a minute amount.
+Wait a minute.
+Don't desert your friends.
+He wound up in the hospital.
+The wound needs stitches.
+Close the curtains.
+We're close friends.
+The wind is cold.
+Wind up the cord.
+A tear rolled down her cheek.
+Don't tear it.
+I'll use a straw.
+There's no use crying.
+I used to smoke.
+I'm used to the noise.
+I used a cane yesterday.
+Does it hurt?
+Polish the silver.
+They're Polish.
+I'm going to Reading tomorrow.
+That's my bass guitar.
+I need to separate the pills.
+The rebel forces advanced.
+Don't rebel against your parents.
+I want to permit it.
+Do you have a permit?
+The project is due.
+Project the slides.
+Contract the muscle.
+Sign the contract.
+I'm content.
+Increase the dose.
+There's been an increase.
+Produce is fresh here.
+They produce cars.
+Excuse me, where's the exit?
+That's a poor excuse.
+Can you refuse treatment?
+Take out the refuse, please.
+The doves cooed.
+He dove into the pool.
+Bow to the queen.
+Tie a bow.
+Re-enter your password.
+I'll re-read the instructions.
+It's a well-being check.
+That's a long-term plan.
+Self-care is important.
+My ex-husband called.
+It's a five-star hotel.
+She's my sister-in-law.
+I'm twenty-one years old.
+It's ninety-nine percent done.
+I can't believe it's already 2025!
+Is it 2:00 or 3:00?
+Wait—are you sure?
+Really... I mean it.
+"Help me," he whispered.
+She asked, "Are you okay?"
+He said 'yes' quietly.
+(I think) it's fine.
+Note: take with food.
+Warning: may cause drowsiness!
+Options: A, B, or C.
+Use 1 tbsp. twice daily.
+Shake well & store in a cool place.
+Call me @ 5.
+50+ people came.
+Temperature: 37.5 °C.
+x = 5
+I'm 100% sure.
+#1 priority.
+It's a 50/50 chance.
+I give it 10/10.
+Rate it 1-5.
+She ran the 100m in 12 seconds.
+Download 25MB file.
+CPU at 3.2GHz.
+I drove 300 km yesterday.
+The baby weighs 3.5 kg.
+Drink 2 L of water a day.
+Take 500 mg ibuprofen.
+It's 10:45:30 exactly.
+Zip code M5V 2T6.
+My SIN is private.
+OMG, LOL, that's hilarious.
+I'm SO happy right now.
+PLEASE HELP ME.
+DON'T TOUCH THAT.
+This is VERY important.
+Hellooo!
+Nooooo!
+Yesss.
+Mmm, delicious.
+Shh, the baby's sleeping.
+Brr, it's cold.
+Psst, over here.
+Hmm.
+Uh-huh.
+Uh-oh.
+I'm fine 🙂
+Love you ❤️
+Thanks!!!
+What???
+Really?!
+...
+—
+It's café au lait.
+I ate a croissant at the bistro.
+That's my fiancée, Renée.
+Go to Zürich.
+I visited São Paulo.
+Have a déjà vu.
+Señor Martínez is here.
+Ich bin müde.
+Merci beaucoup.
+Gracias, amigo.
+I love sushi and ramen.
+Let's get pho.
+I'd like a quesadilla.
+Can I have a jalapeño?
+The gnocchi was good.
+I need acetaminophen.
+Give me some ondansetron.
+I'm on hydrochlorothiazide.
+Is there any amoxicillin?
+I take atorvastatin daily.
+My grandfather had Alzheimer's.
+She has Parkinson's disease.
+He's got COPD.
+I had chemotherapy last year.
+The radiologist reviewed my CT.
+I need a gastroenterologist.
+I was diagnosed with fibromyalgia.
+My physiotherapist is great.
+I need an ophthalmologist appointment.
+My left knee replacement went well.
+Can we schedule a follow-up?
+The quick brown fox jumped over the lazy dogs.
+How vexingly quick daft zebras jump!
+Sphinx of black quartz, judge my vow.
+It was the best of times, it was the worst of times.
+Call me Ishmael.
+All happy families are alike; each unhappy family is unhappy in its own way.
+In a hole in the ground there lived a hobbit.
+The sky above the port was the color of television, tuned to a dead channel.
+I woke up this morning feeling a little better than yesterday, though my back still aches. The nurse said the swelling has gone down, and the doctor wants to try walking this afternoon. If everything goes well, I might be able to go home by Friday. Please let my sister know, and ask her to bring my blue sweater and the book on my nightstand.
+First, take two tablets with water. Second, wait thirty minutes before eating. Third, call us if the pain gets worse. Fourth, keep the bandage dry. Fifth, rest as much as you can. Finally, come back in two weeks so we can check how the wound is healing and remove the stitches.
+Dear family, I can't speak right now because of the tube, but I can hear you and I understand everything you say. I love you all very much. Please don't worry about me. The doctors and nurses are taking good care of me, and I'm getting stronger every day. I'll see you soon.
+My name is Robert. I am seventy-two years old. I had surgery on my throat on Monday. I cannot talk for a few weeks. I can hear you fine. Please be patient while I type. Thank you.
+I'd like a large coffee, two sugars, no milk, and a blueberry muffin, please. Actually, make that a decaf. And could you warm up the muffin? Thanks so much, you're a lifesaver.
