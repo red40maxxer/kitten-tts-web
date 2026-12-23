@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitten TTS (unofficial web port)</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; align-items: center; }
+  button { font: inherit; padding: .4rem 1.2rem; }
+  #status, #phonemes { color: #555; font-size: .9rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Kitten TTS</h1>
+<textarea id="text" rows="4">Hi! I need some water, please. My pain is a seven out of ten.</textarea>
+<div class="row">
+  <select id="model"><option value="pico">pico (7M)</option><option value="nano">nano (17M)</option></select>
+  <select id="weights"><option value="int4">int4</option><option value="int8">int8</option></select>
+  <select id="voice" disabled></select>
+  <label>speed <input id="speed" type="number" min="0.5" max="2" step="0.1" value="1" style="width:4rem"></label>
+  <button id="speak" disabled>Speak</button>
+  <button id="stop">Stop</button>
+</div>
+<div id="status">loading…</div>
+<div id="phonemes"></div>
+<script type="module">
+import { KittenTTS } from './dist/index.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const extra = Object.fromEntries(['hub', 'ortUrl', 'assets'].filter((k) => params.has(k)).map((k) => [k, params.get(k)]));
+let tts = null, ctx = null, abort = null, sources = [];
+
+async function load() {
+  tts?.dispose();
+  tts = null;
+  $('speak').disabled = $('voice').disabled = true;
+  const t0 = performance.now();
+  try {
+    tts = await KittenTTS.load({
+      model: $('model').value, weights: $('weights').value, ...extra,
+      onProgress: ({ url, loaded, total }) => {
+        $('status').textContent = `loading ${url.split('/').pop()} ${(loaded / 1e6).toFixed(1)}/${(total / 1e6).toFixed(1)} MB`;
+      },
+    });
+  } catch (e) {
+    $('status').textContent = `failed: ${e.message}`;
+    return;
+  }
+  $('voice').replaceChildren(...tts.voices.map((v) => new Option(`${v.name} (${v.description})`, v.key)));
+  $('speak').disabled = $('voice').disabled = false;
+  $('status').textContent = `ready in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+}
+
+function stop() {
+  abort?.abort();
+  sources.forEach((s) => s.stop());
+  sources = [];
+}
+
+async function speak() {
+  stop();
+  ctx ??= new AudioContext();
+  await ctx.resume();
+  abort = new AbortController();
+  const t0 = performance.now();
+  let at = 0, first = 0, total = 0;
+  $('phonemes').textContent = '';
+  for await (const c of tts.stream($('text').value, { voice: $('voice').value, speed: +$('speed').value, signal: abort.signal })) {
+    first ||= performance.now() - t0;
+    const buf = ctx.createBuffer(1, c.audio.length, c.sampleRate);
+    buf.copyToChannel(c.audio, 0);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    at = Math.max(at + (c.index ? 0.15 : 0), ctx.currentTime);
+    src.start(at);
+    at += buf.duration;
+    total += buf.duration;
+    sources.push(src);
+    $('phonemes').textContent += (c.index ? '\n' : '') + c.phonemes;
+  }
+  const ms = performance.now() - t0;
+  $('status').textContent = `first audio after ${first.toFixed(0)} ms; ${total.toFixed(1)} s of speech in ${ms.toFixed(0)} ms`;
+}
+
+$('model').onchange = $('weights').onchange = load;
+$('speak').onclick = speak;
+$('stop').onclick = stop;
+load();
+</script>
+</body>
+</html>
