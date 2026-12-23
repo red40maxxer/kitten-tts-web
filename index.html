@@ -31,24 +31,32 @@ import { KittenTTS } from './dist/index.js';
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const extra = Object.fromEntries(['hub', 'ortUrl', 'assets'].filter((k) => params.has(k)).map((k) => [k, params.get(k)]));
-let tts = null, ctx = null, abort = null, sources = [];
+let tts = null, ctx = null, abort = null, sources = [], loadSeq = 0;
 
 async function load() {
+  const seq = ++loadSeq;
+  stop();
   tts?.dispose();
   tts = null;
   $('speak').disabled = $('voice').disabled = true;
   const t0 = performance.now();
+  let next;
   try {
-    tts = await KittenTTS.load({
+    next = await KittenTTS.load({
       model: $('model').value, weights: $('weights').value, ...extra,
       onProgress: ({ url, loaded, total }) => {
-        $('status').textContent = `loading ${url.split('/').pop()} ${(loaded / 1e6).toFixed(1)}/${(total / 1e6).toFixed(1)} MB`;
+        if (seq === loadSeq) $('status').textContent = `loading ${url.split('/').pop()} ${(loaded / 1e6).toFixed(1)}/${(total / 1e6).toFixed(1)} MB`;
       },
     });
   } catch (e) {
-    $('status').textContent = `failed: ${e.message}`;
+    if (seq === loadSeq) $('status').textContent = `failed: ${e.message}`;
     return;
   }
+  if (seq !== loadSeq) {
+    next.dispose();
+    return;
+  }
+  tts = next;
   $('voice').replaceChildren(...tts.voices.map((v) => new Option(`${v.name} (${v.description})`, v.key)));
   $('speak').disabled = $('voice').disabled = false;
   $('status').textContent = `ready in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
@@ -56,34 +64,54 @@ async function load() {
 
 function stop() {
   abort?.abort();
+  abort = null;
   sources.forEach((s) => s.stop());
   sources = [];
 }
 
 async function speak() {
+  if (!tts) return;
   stop();
+  const speed = +$('speed').value;
+  if (!Number.isFinite(speed) || speed <= 0) {
+    $('status').textContent = 'speed must be a positive number';
+    return;
+  }
   ctx ??= new AudioContext();
   await ctx.resume();
-  abort = new AbortController();
+  const ac = new AbortController();
+  abort = ac;
   const t0 = performance.now();
   let at = 0, first = 0, total = 0;
   $('phonemes').textContent = '';
-  for await (const c of tts.stream($('text').value, { voice: $('voice').value, speed: +$('speed').value, signal: abort.signal })) {
-    first ||= performance.now() - t0;
-    const buf = ctx.createBuffer(1, c.audio.length, c.sampleRate);
-    buf.copyToChannel(c.audio, 0);
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.connect(ctx.destination);
-    at = Math.max(at + (c.index ? 0.15 : 0), ctx.currentTime);
-    src.start(at);
-    at += buf.duration;
-    total += buf.duration;
-    sources.push(src);
-    $('phonemes').textContent += (c.index ? '\n' : '') + c.phonemes;
+  try {
+    for await (const c of tts.stream($('text').value, { voice: $('voice').value, speed, signal: ac.signal })) {
+      first ||= performance.now() - t0;
+      const buf = ctx.createBuffer(1, c.audio.length, c.sampleRate);
+      buf.copyToChannel(c.audio, 0);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.onended = () => {
+        const idx = sources.indexOf(src);
+        if (idx >= 0) sources.splice(idx, 1);
+      };
+      at = Math.max(at + (c.index ? 0.15 : 0), ctx.currentTime);
+      src.start(at);
+      at += buf.duration;
+      total += buf.duration;
+      sources.push(src);
+      $('phonemes').textContent += (c.index ? '\n' : '') + c.phonemes;
+    }
+  } catch (e) {
+    if (!ac.signal.aborted) $('status').textContent = `error: ${e.message}`;
+    return;
   }
+  if (ac.signal.aborted) return;
   const ms = performance.now() - t0;
-  $('status').textContent = `first audio after ${first.toFixed(0)} ms; ${total.toFixed(1)} s of speech in ${ms.toFixed(0)} ms`;
+  $('status').textContent = total
+    ? `first audio after ${first.toFixed(0)} ms; ${total.toFixed(1)} s of speech in ${ms.toFixed(0)} ms`
+    : 'nothing to speak';
 }
 
 $('model').onchange = $('weights').onchange = load;

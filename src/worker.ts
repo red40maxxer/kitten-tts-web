@@ -7,6 +7,7 @@ export const DEFAULT_ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.3
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 const post = (msg: Reply, transfer: Transferable[] = []): void => scope.postMessage(msg, transfer);
 const cancelled = new Set<number>();
+const controllers = new Map<number, AbortController>();
 let engine: Promise<KittenEngine> | null = null;
 let queue: Promise<void> = Promise.resolve();
 
@@ -34,9 +35,16 @@ async function handle(req: Exclude<Request, { type: 'load' | 'cancel' }>): Promi
     post({ type: 'phonemes', id: req.id, chunks: await tts.phonemize(req.text, req.split) });
     return;
   }
-  for await (const c of tts.stream(req.text, req.opts)) {
-    if (cancelled.has(req.id)) break;
-    post({ type: 'chunk', id: req.id, ...c }, [c.audio.buffer]);
+  const ac = new AbortController();
+  if (cancelled.has(req.id)) ac.abort();
+  controllers.set(req.id, ac);
+  try {
+    for await (const c of tts.stream(req.text, { ...req.opts, signal: ac.signal })) {
+      if (ac.signal.aborted) break;
+      post({ type: 'chunk', id: req.id, ...c }, [c.audio.buffer]);
+    }
+  } finally {
+    controllers.delete(req.id);
   }
   post({ type: 'done', id: req.id });
 }
@@ -44,6 +52,7 @@ async function handle(req: Exclude<Request, { type: 'load' | 'cancel' }>): Promi
 scope.onmessage = ({ data: req }: MessageEvent<Request>) => {
   if (req.type === 'cancel') {
     cancelled.add(req.id);
+    controllers.get(req.id)?.abort();
     return;
   }
   if (req.type === 'load') {

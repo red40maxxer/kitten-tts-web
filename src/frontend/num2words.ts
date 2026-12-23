@@ -114,13 +114,16 @@ export function year(value: number | bigint): string {
 }
 
 export function cardinalFloat(value: number): string {
-  const s = String(value);
-  if (/e/i.test(s)) return cardinal(Math.trunc(value));
+  const neg = value < 0 || Object.is(value, -0);
+  const abs = Math.abs(value);
+  const s = String(abs);
+  const pre = neg ? 'minus ' : '';
+  if (/e/i.test(s)) return pre + cardinal(Math.trunc(abs));
   const dec = s.includes('.') ? s.slice(s.indexOf('.') + 1) : '';
-  const out = [cardinal(Math.trunc(value))];
+  const out = [cardinal(Math.trunc(abs))];
   if (dec) out.push('point');
   for (const d of dec) out.push(cardinal(Number(d)));
-  return out.join(' ');
+  return pre + out.join(' ');
 }
 
 export type NumTo = 'cardinal' | 'ordinal' | 'year';

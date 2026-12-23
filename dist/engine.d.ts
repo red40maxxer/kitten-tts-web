@@ -52,8 +52,12 @@ export declare class KittenEngine {
     synthesizeChunk(phonemes: string, voice?: string, speed?: number, keepStart?: boolean): Promise<Float32Array>;
     phonemize(text: string, split?: Split): Promise<string[]>;
     /** Audio per chunk (long text is cut at sentence ends), as soon as each is ready. */
-    stream(text: string, opts?: SpeakOptions): AsyncGenerator<Chunk>;
-    generate(text: string, opts?: SpeakOptions): Promise<Float32Array>;
+    stream(text: string, opts?: SpeakOptions & {
+        signal?: AbortSignal;
+    }): AsyncGenerator<Chunk>;
+    generate(text: string, opts?: SpeakOptions & {
+        signal?: AbortSignal;
+    }): Promise<Float32Array>;
     release(): Promise<void>;
 }
 export declare function joinChunks(parts: readonly Float32Array[], gap: number): Float32Array;

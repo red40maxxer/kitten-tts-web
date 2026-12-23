@@ -118,16 +118,19 @@ export function year(value) {
     return `${cardinal(high)} ${lowtext}${suffix}`;
 }
 export function cardinalFloat(value) {
-    const s = String(value);
+    const neg = value < 0 || Object.is(value, -0);
+    const abs = Math.abs(value);
+    const s = String(abs);
+    const pre = neg ? 'minus ' : '';
     if (/e/i.test(s))
-        return cardinal(Math.trunc(value));
+        return pre + cardinal(Math.trunc(abs));
     const dec = s.includes('.') ? s.slice(s.indexOf('.') + 1) : '';
-    const out = [cardinal(Math.trunc(value))];
+    const out = [cardinal(Math.trunc(abs))];
     if (dec)
         out.push('point');
     for (const d of dec)
         out.push(cardinal(Number(d)));
-    return out.join(' ');
+    return pre + out.join(' ');
 }
 export function num2words(n, to = 'cardinal') {
     if (to === 'ordinal')

@@ -22,7 +22,8 @@ for (const model of ['pico', 'nano']) {
       sessionOptions: { intraOpNumThreads: 1, interOpNumThreads: 1 },
     });
     for (const c of ref.cases) {
-      const want = new Float32Array(fs.readFileSync(new URL(c.file, dir)).buffer.slice(0));
+      const buf = fs.readFileSync(new URL(c.file, dir));
+      const want = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
       if (JSON.stringify(tts.tokens(c.phonemes)) !== JSON.stringify(c.tokens)) throw new Error(`tokens differ: ${c.phonemes}`);
       const got = await tts.synthesizeChunk(c.phonemes, c.voice, c.speed, c.keep_start);
       let maxDiff = 0, err = 0, sig = 0;

@@ -31,9 +31,10 @@ export declare class EnglishFrontend {
         phonemes: string;
     }>;
     /**
-     * text -> phoneme chunks of at most MAX_PHON symbols, cut at sentence ends.
+     * text -> phoneme chunks of at most MAX_PHON symbols, yielded incrementally in 'sentence' mode.
      * 'model' reproduces kittenml exactly: the whole text in one chunk when it fits, else sentences packed into
      * chunks. 'sentence' makes every sentence its own chunk (earlier first audio, smaller inference peak).
      */
+    phonemizeStream(text: string, split?: Split): AsyncGenerator<string>;
     phonemize(text: string, split?: Split): Promise<string[]>;
 }

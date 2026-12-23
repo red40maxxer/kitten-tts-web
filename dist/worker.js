@@ -4,6 +4,7 @@ export const DEFAULT_ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.3
 const scope = self;
 const post = (msg, transfer = []) => scope.postMessage(msg, transfer);
 const cancelled = new Set();
+const controllers = new Map();
 let engine = null;
 let queue = Promise.resolve();
 async function load(req) {
@@ -26,16 +27,26 @@ async function handle(req) {
         post({ type: 'phonemes', id: req.id, chunks: await tts.phonemize(req.text, req.split) });
         return;
     }
-    for await (const c of tts.stream(req.text, req.opts)) {
-        if (cancelled.has(req.id))
-            break;
-        post({ type: 'chunk', id: req.id, ...c }, [c.audio.buffer]);
+    const ac = new AbortController();
+    if (cancelled.has(req.id))
+        ac.abort();
+    controllers.set(req.id, ac);
+    try {
+        for await (const c of tts.stream(req.text, { ...req.opts, signal: ac.signal })) {
+            if (ac.signal.aborted)
+                break;
+            post({ type: 'chunk', id: req.id, ...c }, [c.audio.buffer]);
+        }
+    }
+    finally {
+        controllers.delete(req.id);
     }
     post({ type: 'done', id: req.id });
 }
 scope.onmessage = ({ data: req }) => {
     if (req.type === 'cancel') {
         cancelled.add(req.id);
+        controllers.get(req.id)?.abort();
         return;
     }
     if (req.type === 'load') {

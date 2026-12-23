@@ -8,6 +8,28 @@ import type { SortedDict } from './lexicon.js';
 export const MAX_PHON = 350;
 export type Split = 'model' | 'sentence';
 const SENT_MULTI = /(?<=[.!?…।])\s+|(?<=[。！？])/u;
+const INITIAL_END = /(?:^|\s)[A-Za-z]\.$/;
+const ONLY_INITIALS = /^(?:[A-Za-z]\.\s*)+$/;
+const INITIAL_START = /^[A-Za-z]\./;
+const ABBREV_END = /(?:^|\s)(?:[b-df-hj-np-tv-z]+|etc|al|approx|misc|eg|ie|cf|ca|op|cit|ed|eds|vol|no|fig|ch|sec|art|par|est|tel|ext)\.$/i;
+
+function splitSentences(text: string): string[] {
+  const out: string[] = [];
+  for (const raw of text.split(SENT_MULTI)) {
+    const part = raw.trim();
+    if (!part) continue;
+    const prev = out[out.length - 1];
+    const startsLower = /^\p{Ll}/u.test(part);
+    const join = prev !== undefined && (
+      (INITIAL_END.test(prev) && (INITIAL_START.test(part) || startsLower || ONLY_INITIALS.test(prev)))
+      || (prev.endsWith('...') && startsLower)
+      || (ABBREV_END.test(prev) && startsLower)
+    );
+    if (join) out[out.length - 1] = `${prev} ${part}`;
+    else out.push(part);
+  }
+  return out;
+}
 const FOLD: readonly (readonly [string, string])[] = Object.entries({
   '\u032a': '', '\u0329': '', '\u030d': '', '\u032f': '', '\u026d': 'l', '\u026b': 'l', '\u0275': '\u00f8',
   '\u03b5': '\u025b', '\u0005': '', '\u0006': '', '\u0007': '', '\u0008': '', '{': '', '}': '', '[': '', ']': '',
@@ -81,32 +103,38 @@ export class EnglishFrontend {
   }
 
   /**
-   * text -> phoneme chunks of at most MAX_PHON symbols, cut at sentence ends.
+   * text -> phoneme chunks of at most MAX_PHON symbols, yielded incrementally in 'sentence' mode.
    * 'model' reproduces kittenml exactly: the whole text in one chunk when it fits, else sentences packed into
    * chunks. 'sentence' makes every sentence its own chunk (earlier first audio, smaller inference peak).
    */
-  async phonemize(text: string, split: Split = 'model'): Promise<string[]> {
+  async *phonemizeStream(text: string, split: Split = 'model'): AsyncGenerator<string> {
     if (split === 'sentence') {
-      const chunks: string[] = [];
-      for (const sent of normalize(text ?? '').split(SENT_MULTI)) {
-        if (sent.trim()) for (const ps of wrap((await this.g2p(sent, false)).phonemes)) if (ps) chunks.push(ps);
+      for (const sent of splitSentences(normalize(text ?? ''))) {
+        for (const ps of wrap((await this.g2p(sent, false)).phonemes)) if (ps) yield ps;
       }
-      return chunks;
+      return;
     }
     const whole = await this.g2p(text ?? '');
-    if (whole.phonemes.length <= MAX_PHON) return whole.phonemes ? [whole.phonemes] : [];
-    const chunks: string[] = [];
+    if (whole.phonemes.length <= MAX_PHON) {
+      if (whole.phonemes) yield whole.phonemes;
+      return;
+    }
     let cur = '';
     for (const sent of whole.text.split(SENT_MULTI)) {
       if (!sent.trim()) continue;
       for (const ps of wrap((await this.g2p(sent, false)).phonemes)) {
         if (cur && cur.length + 1 + ps.length > MAX_PHON) {
-          chunks.push(cur);
+          yield cur;
           cur = ps;
         } else cur = `${cur} ${ps}`.trim();
       }
     }
-    if (cur) chunks.push(cur);
+    if (cur) yield cur;
+  }
+
+  async phonemize(text: string, split: Split = 'model'): Promise<string[]> {
+    const chunks: string[] = [];
+    for await (const c of this.phonemizeStream(text, split)) chunks.push(c);
     return chunks;
   }
 }

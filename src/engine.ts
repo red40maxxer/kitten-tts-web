@@ -123,6 +123,7 @@ export class KittenEngine {
 
   /** One phoneme chunk -> trimmed, faded audio (model.py _chunk). */
   async synthesizeChunk(phonemes: string, voice?: string, speed = 1, keepStart = true): Promise<Float32Array> {
+    if (!Number.isFinite(speed) || speed <= 0) throw new RangeError(`invalid speed: ${speed}`);
     const key = this.voiceKey(voice);
     const pack = this.packs.get(key);
     if (!pack) throw new Error(`voice pack ${key} missing`);
@@ -151,21 +152,26 @@ export class KittenEngine {
   }
 
   /** Audio per chunk (long text is cut at sentence ends), as soon as each is ready. */
-  async *stream(text: string, opts: SpeakOptions = {}): AsyncGenerator<Chunk> {
-    const chunks = await this.phonemize(text, opts.split);
-    for (let i = 0; i < chunks.length; i++) {
-      const phonemes = chunks[i]!;
-      yield { audio: await this.synthesizeChunk(phonemes, opts.voice, opts.speed ?? 1, i === 0), phonemes, index: i };
+  async *stream(text: string, opts: SpeakOptions & { signal?: AbortSignal } = {}): AsyncGenerator<Chunk> {
+    const { signal, voice, speed = 1, split = 'sentence' } = opts;
+    if (signal?.aborted) return;
+    let i = 0;
+    for await (const phonemes of this.frontend.phonemizeStream(text, split)) {
+      if (signal?.aborted) return;
+      const audio = await this.synthesizeChunk(phonemes, voice, speed, i === 0);
+      if (signal?.aborted) return;
+      yield { audio, phonemes, index: i++ };
     }
   }
 
-  async generate(text: string, opts: SpeakOptions = {}): Promise<Float32Array> {
+  async generate(text: string, opts: SpeakOptions & { signal?: AbortSignal } = {}): Promise<Float32Array> {
     const parts: Float32Array[] = [];
     for await (const c of this.stream(text, opts)) parts.push(c.audio);
     return joinChunks(parts, Math.trunc(GAP_S * this.sampleRate));
   }
 
   async release(): Promise<void> {
+    await this.queue;
     await this.session.release();
   }
 }

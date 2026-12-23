@@ -6,6 +6,7 @@ export class KittenTTS {
     worker;
     listeners = new Map();
     nextId = 1;
+    closedError = null;
     constructor(worker, voices, sampleRate) {
         this.worker = worker;
         this.voices = voices;
@@ -14,6 +15,15 @@ export class KittenTTS {
             if ('id' in data && data.id !== null)
                 this.listeners.get(data.id)?.(data);
         };
+        worker.onerror = (e) => this.failAll(e.message || 'worker crashed');
+        worker.onmessageerror = () => this.failAll('worker message error');
+    }
+    failAll(message) {
+        this.closedError ??= message;
+        const pending = [...this.listeners.entries()];
+        this.listeners.clear();
+        for (const [id, fn] of pending)
+            fn({ type: 'error', id, message });
     }
     static load(opts = {}) {
         const { onProgress, workerUrl, ...rest } = opts;
@@ -23,7 +33,10 @@ export class KittenTTS {
                 rest[k] = new URL(rest[k], location.href).href;
         const worker = new Worker(workerUrl ?? new URL('./worker.js', import.meta.url), { type: 'module' });
         return new Promise((resolve, reject) => {
-            worker.onerror = (e) => reject(new Error(e.message || 'worker failed to start'));
+            worker.onerror = (e) => {
+                worker.terminate();
+                reject(new Error(e.message || 'worker failed to start'));
+            };
             worker.onmessage = ({ data }) => {
                 if (data.type === 'progress')
                     onProgress?.(data);
@@ -38,22 +51,35 @@ export class KittenTTS {
         });
     }
     request(req, listener) {
+        if (this.closedError)
+            throw new Error(this.closedError);
         if ('id' in req)
             this.listeners.set(req.id, listener);
         this.worker.postMessage(req);
     }
     /** Audio per chunk (see `split`), yielded as soon as each is synthesized. */
     async *stream(text, opts = {}) {
+        if (this.closedError)
+            throw new Error(this.closedError);
         const { signal, ...speak } = opts;
+        if (signal?.aborted)
+            return;
         const id = this.nextId++;
         const ready = [];
         let wake = null;
-        const onAbort = () => this.worker.postMessage({ type: 'cancel', id });
-        signal?.addEventListener('abort', onAbort, { once: true });
-        this.request({ type: 'generate', id, text, opts: speak }, (msg) => {
+        let finished = false;
+        const push = (msg) => {
             ready.push(msg);
             wake?.();
-        });
+        };
+        const onAbort = () => {
+            if (!this.closedError)
+                this.worker.postMessage({ type: 'cancel', id });
+            finished = true;
+            push({ type: 'done', id });
+        };
+        signal?.addEventListener('abort', onAbort, { once: true });
+        this.request({ type: 'generate', id, text, opts: speak }, push);
         const next = () => {
             const msg = ready.shift();
             if (msg)
@@ -67,15 +93,21 @@ export class KittenTTS {
                     if (!signal?.aborted)
                         yield { audio: msg.audio, sampleRate: this.sampleRate, phonemes: msg.phonemes, index: msg.index };
                 }
-                else if (msg.type === 'error')
+                else if (msg.type === 'error') {
+                    finished = true;
                     throw new Error(msg.message);
-                else if (msg.type === 'done')
+                }
+                else if (msg.type === 'done') {
+                    finished = true;
                     return;
+                }
             }
         }
         finally {
             signal?.removeEventListener('abort', onAbort);
             this.listeners.delete(id);
+            if (!finished && !this.closedError)
+                this.worker.postMessage({ type: 'cancel', id });
         }
     }
     async generate(text, opts = {}) {
@@ -92,6 +124,8 @@ export class KittenTTS {
         return { audio, sampleRate: this.sampleRate };
     }
     phonemize(text, split) {
+        if (this.closedError)
+            return Promise.reject(new Error(this.closedError));
         const id = this.nextId++;
         return new Promise((resolve, reject) => this.request({ type: 'phonemize', id, text, ...(split ? { split } : {}) }, (msg) => {
             this.listeners.delete(id);
@@ -103,6 +137,6 @@ export class KittenTTS {
     }
     dispose() {
         this.worker.terminate();
-        this.listeners.clear();
+        this.failAll('KittenTTS disposed');
     }
 }

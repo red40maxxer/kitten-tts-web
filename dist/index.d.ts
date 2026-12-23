@@ -29,7 +29,9 @@ export declare class KittenTTS {
     private readonly worker;
     private readonly listeners;
     private nextId;
+    private closedError;
     private constructor();
+    private failAll;
     static load(opts?: KittenLoadOptions): Promise<KittenTTS>;
     private request;
     /** Audio per chunk (see `split`), yielded as soon as each is synthesized. */

@@ -26,6 +26,7 @@ const isAlpha = (s) => /^\p{L}+$/u.test(s);
 const isDigit = (s) => /^[0-9]+$/.test(s);
 const isLower = (s) => s === s.toLowerCase();
 const isUpper = (s) => s === s.toUpperCase();
+const isCasedUpper = (s) => s === s.toUpperCase() && s !== s.toLowerCase();
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 const isLexiconChars = (s) => /^[-'A-Za-z]*$/.test(s);
 const hasAny = (s, set) => [...s].some((c) => set.has(c));
@@ -199,7 +200,7 @@ export class Lexicon {
     }
     lookup(word, tag, stress, ctx) {
         let isNNP = null;
-        if (isUpper(word) && !this.golds.has(word)) {
+        if (isCasedUpper(word) && !this.golds.has(word)) {
             word = word.toLowerCase();
             isNNP = tag === 'NNP';
         }

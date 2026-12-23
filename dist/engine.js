@@ -72,6 +72,8 @@ export class KittenEngine {
     }
     /** One phoneme chunk -> trimmed, faded audio (model.py _chunk). */
     async synthesizeChunk(phonemes, voice, speed = 1, keepStart = true) {
+        if (!Number.isFinite(speed) || speed <= 0)
+            throw new RangeError(`invalid speed: ${speed}`);
         const key = this.voiceKey(voice);
         const pack = this.packs.get(key);
         if (!pack)
@@ -101,10 +103,17 @@ export class KittenEngine {
     }
     /** Audio per chunk (long text is cut at sentence ends), as soon as each is ready. */
     async *stream(text, opts = {}) {
-        const chunks = await this.phonemize(text, opts.split);
-        for (let i = 0; i < chunks.length; i++) {
-            const phonemes = chunks[i];
-            yield { audio: await this.synthesizeChunk(phonemes, opts.voice, opts.speed ?? 1, i === 0), phonemes, index: i };
+        const { signal, voice, speed = 1, split = 'sentence' } = opts;
+        if (signal?.aborted)
+            return;
+        let i = 0;
+        for await (const phonemes of this.frontend.phonemizeStream(text, split)) {
+            if (signal?.aborted)
+                return;
+            const audio = await this.synthesizeChunk(phonemes, voice, speed, i === 0);
+            if (signal?.aborted)
+                return;
+            yield { audio, phonemes, index: i++ };
         }
     }
     async generate(text, opts = {}) {
@@ -114,6 +123,7 @@ export class KittenEngine {
         return joinChunks(parts, Math.trunc(GAP_S * this.sampleRate));
     }
     async release() {
+        await this.queue;
         await this.session.release();
     }
 }
