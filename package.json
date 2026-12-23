@@ -4,7 +4,29 @@
   "description": "Unofficial browser port of KittenML Kitten TTS 2 pico/nano (English)",
   "type": "module",
   "license": "Apache-2.0 AND LGPL-2.1-or-later",
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/red40maxxer/kitten-tts-web.git"
+  },
+  "homepage": "https://github.com/red40maxxer/kitten-tts-web#readme",
+  "bugs": {
+    "url": "https://github.com/red40maxxer/kitten-tts-web/issues"
+  },
+  "keywords": [
+    "tts",
+    "text-to-speech",
+    "kitten-tts",
+    "onnx",
+    "onnxruntime-web",
+    "webassembly",
+    "wasm",
+    "browser",
+    "speech-synthesis",
+    "g2p"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -28,7 +50,9 @@
     "build": "tsc -p .",
     "typecheck": "tsc -p . --noEmit",
     "assets": "python scripts/build_assets.py && python scripts/export_spacy.py",
-    "test": "npm run build && node test/phonemes.test.mjs && node test/bart.test.mjs && node test/audio.test.mjs",
+    "test": "npm run typecheck && npm run build && node test/unit.test.mjs && node test/phonemes.test.mjs && node test/bart.test.mjs",
+    "test:unit": "npm run build && node test/unit.test.mjs",
+    "test:audio": "npm run build && node test/audio.test.mjs",
     "test:browser": "npm run build && node test/browser.test.mjs",
     "serve": "node test/serve.mjs 8080"
   },

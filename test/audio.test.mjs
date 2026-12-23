@@ -7,6 +7,10 @@ import { KittenEngine } from '../dist/engine.js';
 import { localFetch } from './local.mjs';
 
 const dir = new URL('./.cache/audio/', import.meta.url);
+if (!fs.existsSync(new URL('pico-int8.json', dir))) {
+  console.error('Missing golden audio in test/.cache/audio/. Generate it first with scripts/golden_audio.py (see README.md).');
+  process.exit(1);
+}
 const NOISELESS = 'https://noiseless.test/KittenML/kitten-tts-2-';
 const fetchNoiseless = async (url) => {
   if (!url.startsWith(NOISELESS)) return localFetch(url);

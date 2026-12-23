@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.gz binary
+*.safetensors binary
+*.npz binary
+*.onnx binary

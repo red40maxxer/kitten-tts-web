@@ -85,13 +85,16 @@ int4 and int8 run at the same speed. int4 is half the download.
 ## Tests
 
 ```sh
-npm test               # phonemes vs Python (test/golden), BART vs transformers, audio vs Python (onnxruntime-node)
+npm test               # typecheck, build, unit tests, phonemes vs Python (748 sentences), BART vs transformers (1500 words)
+npm run test:audio     # audio vs Python via onnxruntime-node (requires scripts/golden_audio.py output)
 npm run test:browser   # headless Chrome: time to first audio, real-time factor, peak memory
 ```
 
-The golden files come from `scripts/golden_*.py`, which run the official `kittenml` package. The audio test
+The golden files come from `scripts/golden_*.py`, which run the official `kittenml` package. `npm run test:audio`
 needs `scripts/golden_audio.py` output in `test/.cache/audio`, made with the same onnxruntime version as
 onnxruntime-node (1.31.1). Different onnxruntime versions give slightly different int8/int4 results.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and asset regeneration instructions.
 
 ## License
 

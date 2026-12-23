@@ -13,8 +13,20 @@ const opt = (name, dflt) => {
   const i = args.indexOf(`--${name}`);
   return i < 0 ? dflt : args.splice(i, 2)[1];
 };
+function findChrome() {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
+  const candidates = process.platform === 'win32'
+    ? ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe']
+    : process.platform === 'darwin'
+      ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium']
+      : ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+  const hit = candidates.find((p) => fs.existsSync(p));
+  if (!hit) throw new Error('Chrome/Chromium not found; pass --chrome <path> or set CHROME_PATH');
+  return hit;
+}
+
 const rate = Number(opt('rate', 4));
-const chrome = opt('chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe');
+const chrome = opt('chrome', null) ?? findChrome();
 const hubMode = opt('hub', 'local');
 // Chrome cannot CPU-throttle workers, so --main runs the same engine on the (throttled) page thread instead
 const main = args.includes('--main') && args.splice(args.indexOf('--main'), 1).length > 0;
