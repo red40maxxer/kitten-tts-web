@@ -1,6 +1,6 @@
 """Export what misaki uses from spaCy's en_core_web_sm 3.8.0 (tokenizer rules + tok2vec + tagger) for the
 JS port: assets/spacy_en_sm.json.gz (tokenizer, norms, model config) and assets/spacy_en_sm.safetensors
-(weights, float16).
+(weights: int8 matrices with per-row scales, float16 vectors).
 
 usage: python scripts/export_spacy.py [corpus.txt]   (with a corpus: also checks a numpy re-implementation
 of the features and forward pass against spaCy's own tags)
@@ -101,10 +101,23 @@ def params(nlp):
 
 
 def write_safetensors(path, tensors):
-    header, blobs, off = {}, [], 0
+    # Matrices are stored as int8 with one float16 scale per row (last axis), `<name>.scale`: half the
+    # download of float16. Small vectors stay float16.
+    out = {}
     for k, v in tensors.items():
-        b = np.ascontiguousarray(v, dtype=np.float16).tobytes()
-        header[k] = {"dtype": "F16", "shape": list(v.shape), "data_offsets": [off, off + len(b)]}
+        v = np.asarray(v, dtype=np.float32)
+        if v.size < 4096:
+            out[k] = v.astype(np.float16)
+            continue
+        rows = v.reshape(-1, v.shape[-1])
+        s = (np.abs(rows).max(1) / 127).astype(np.float16)
+        s[s == 0] = 1
+        out[k] = np.round(rows / s.astype(np.float32)[:, None]).clip(-127, 127).astype(np.int8).reshape(v.shape)
+        out[k + ".scale"] = s
+    header, blobs, off = {}, [], 0
+    for k, v in out.items():
+        b = np.ascontiguousarray(v).tobytes()
+        header[k] = {"dtype": {"float16": "F16", "int8": "I8"}[v.dtype.name], "shape": list(v.shape), "data_offsets": [off, off + len(b)]}
         blobs.append(b)
         off += len(b)
     h = json.dumps(header, separators=(",", ":")).encode()

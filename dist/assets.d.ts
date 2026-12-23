@@ -15,5 +15,5 @@ export declare function fetchBytes(url: string, opts?: FetchOptions): Promise<Ui
 export declare function gunzip(bytes: Uint8Array): Promise<Uint8Array>;
 /** Uncompressed (np.savez) .npz -> { name: float32 array }. */
 export declare function parseNpz(bytes: Uint8Array): Map<string, Float32Array>;
-/** .safetensors (F32 or F16 tensors) -> { name: float32 array }. */
+/** .safetensors (F32, F16, or I8 with a per-row `<name>.scale`) -> { name: float32 array }. */
 export declare function parseSafetensors(bytes: Uint8Array): Map<string, Float32Array>;

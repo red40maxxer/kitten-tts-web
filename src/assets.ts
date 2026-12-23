@@ -105,19 +105,29 @@ function halfToFloat(src: Uint8Array): Float32Array {
   return out;
 }
 
-/** .safetensors (F32 or F16 tensors) -> { name: float32 array }. */
+/** .safetensors (F32, F16, or I8 with a per-row `<name>.scale`) -> { name: float32 array }. */
 export function parseSafetensors(bytes: Uint8Array): Map<string, Float32Array> {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const n = Number(view.getBigUint64(0, true));
   const header = JSON.parse(new TextDecoder().decode(bytes.subarray(8, 8 + n))) as
     Record<string, { dtype: string; data_offsets: [number, number] }>;
-  const out = new Map<string, Float32Array>();
+  const out = new Map<string, Float32Array>(), int8: string[] = [];
   for (const [name, t] of Object.entries(header)) {
     if (name === '__metadata__') continue;
     const data = bytes.subarray(8 + n + t.data_offsets[0], 8 + n + t.data_offsets[1]);
     if (t.dtype === 'F32') out.set(name, f32(data));
     else if (t.dtype === 'F16') out.set(name, halfToFloat(data));
-    else throw new Error(`${name}: dtype ${t.dtype} unsupported`);
+    else if (t.dtype === 'I8') {
+      out.set(name, Float32Array.from(new Int8Array(data.buffer, data.byteOffset, data.byteLength)));
+      int8.push(name);
+    } else throw new Error(`${name}: dtype ${t.dtype} unsupported`);
+  }
+  for (const name of int8) {
+    const w = out.get(name)!, s = out.get(name + '.scale');
+    if (!s) throw new Error(`${name}: int8 tensor without ${name}.scale`);
+    const cols = w.length / s.length;
+    for (let i = 0; i < w.length; i++) w[i]! *= s[Math.floor(i / cols)]!;
+    out.delete(name + '.scale');
   }
   return out;
 }
