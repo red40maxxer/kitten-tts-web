@@ -2,6 +2,7 @@ import type { EngineOptions, SpeakOptions, Voice } from './engine.js';
 import type { Split } from './frontend/english.js';
 export type LoadOptions = Omit<EngineOptions, 'fetch' | 'onProgress' | 'sessionOptions'> & {
     ortUrl?: string;
+    wasmUrl?: string;
 };
 export type { SpeakOptions };
 export type Request = {

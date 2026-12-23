@@ -14,11 +14,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
       - name: Verify committed dist/ is up to date
-        run: git diff --exit-code dist/
+        run: git diff --exit-code dist/*.js dist/*.d.ts dist/frontend/
+      - run: cargo test --manifest-path wasm/Cargo.toml
+      - run: npm run build:wasm
+      - name: Check WASM binary size (< 150 KB)
+        run: test "$(stat -c%s dist/kitten_wasm.wasm)" -lt 153600
       - run: node test/unit.test.mjs
       - run: node test/phonemes.test.mjs
       - run: node test/bart.test.mjs

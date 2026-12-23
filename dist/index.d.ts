@@ -22,7 +22,7 @@ export interface AudioChunk {
 export interface StreamOptions extends SpeakOptions {
     signal?: AbortSignal;
 }
-/** Kitten TTS 2 tiny models in a Web Worker (onnxruntime-web, single-threaded WASM). */
+/** Kitten TTS 2 tiny models in a Web Worker (built-in Rust WASM runtime; optional onnxruntime-web via `ortUrl`). */
 export declare class KittenTTS {
     readonly voices: readonly Voice[];
     readonly sampleRate: number;

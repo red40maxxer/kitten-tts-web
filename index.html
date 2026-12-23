@@ -30,7 +30,7 @@ import { KittenTTS } from './dist/index.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const extra = Object.fromEntries(['hub', 'ortUrl', 'assets'].filter((k) => params.has(k)).map((k) => [k, params.get(k)]));
+const extra = Object.fromEntries(['hub', 'ortUrl', 'wasmUrl', 'assets'].filter((k) => params.has(k)).map((k) => [k, params.get(k)]));
 let tts = null, ctx = null, abort = null, sources = [], loadSeq = 0;
 
 async function load() {

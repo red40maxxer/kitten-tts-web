@@ -1,4 +1,6 @@
 node_modules/
+wasm/target/
+wasm/kernels/target/
 test/.cache/
 test/out/
 __pycache__/

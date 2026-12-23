@@ -38,6 +38,10 @@
       "types": "./dist/engine.d.ts",
       "default": "./dist/engine.js"
     },
+    "./wasm-ort": {
+      "types": "./dist/wasm-ort.d.ts",
+      "default": "./dist/wasm-ort.js"
+    },
     "./worker": "./dist/worker.js"
   },
   "files": [
@@ -48,19 +52,19 @@
   ],
   "scripts": {
     "build": "tsc -p .",
+    "build:wasm": "node scripts/build_wasm.mjs",
     "typecheck": "tsc -p . --noEmit",
     "assets": "python scripts/build_assets.py && python scripts/export_spacy.py",
     "test": "npm run typecheck && npm run build && node test/unit.test.mjs && node test/phonemes.test.mjs && node test/bart.test.mjs",
     "test:unit": "npm run build && node test/unit.test.mjs",
     "test:audio": "npm run build && node test/audio.test.mjs",
+    "test:wasm": "npm run build && node test/wasm-audio.test.mjs",
     "test:browser": "npm run build && node test/browser.test.mjs",
     "serve": "node test/serve.mjs 8080"
   },
-  "dependencies": {
-    "onnxruntime-web": "1.31.1"
-  },
   "devDependencies": {
     "onnxruntime-node": "1.31.1",
+    "onnxruntime-web": "1.31.1",
     "puppeteer-core": "^26.3.0",
     "typescript": "^7.1.2"
   }

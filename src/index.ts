@@ -27,7 +27,7 @@ const GAP_S = 0.15;
 
 type Listener = (msg: Reply) => void;
 
-/** Kitten TTS 2 tiny models in a Web Worker (onnxruntime-web, single-threaded WASM). */
+/** Kitten TTS 2 tiny models in a Web Worker (built-in Rust WASM runtime; optional onnxruntime-web via `ortUrl`). */
 export class KittenTTS {
   readonly voices: readonly Voice[];
   readonly sampleRate: number;
@@ -57,7 +57,7 @@ export class KittenTTS {
   static load(opts: KittenLoadOptions = {}): Promise<KittenTTS> {
     const { onProgress, workerUrl, ...rest } = opts;
     // the worker resolves URLs against its own location, so resolve relative ones against the page here
-    for (const k of ['ortUrl', 'hub', 'assets', 'voicePack'] as const) if (rest[k]) rest[k] = new URL(rest[k], location.href).href;
+    for (const k of ['ortUrl', 'wasmUrl', 'hub', 'assets', 'voicePack'] as const) if (rest[k]) rest[k] = new URL(rest[k], location.href).href;
     const worker = new Worker(workerUrl ?? new URL('./worker.js', import.meta.url), { type: 'module' });
     return new Promise((resolve, reject) => {
       worker.onerror = (e) => {

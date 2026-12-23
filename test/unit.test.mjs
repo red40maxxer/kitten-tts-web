@@ -173,4 +173,17 @@ try {
   globalThis.Worker = origWorker;
 }
 
+// 6. Built-in Rust WASM runtime wrapper (createWasmOrt)
+{
+  const { createWasmOrt, WasmTensor } = await import('../dist/wasm-ort.js');
+  const t = new WasmTensor('float32', new Float32Array([1, 2]), [2]);
+  assert.equal(t.type, 'float32');
+  assert.deepEqual(t.dims, [2]);
+  t.dispose();
+
+  const ortWasm = await createWasmOrt();
+  await assert.rejects(ortWasm.InferenceSession.create(new Uint8Array(0)), /empty ONNX model/);
+  await assert.rejects(ortWasm.InferenceSession.create(new Uint8Array([0xff, 0xff, 0xff])));
+}
+
 console.log('unit tests: all passed');

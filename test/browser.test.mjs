@@ -1,6 +1,6 @@
 // Headless Chrome: load each model through the Web Worker API and measure time to first audio, real-time factor and
 // peak renderer memory (Windows commit charge, the OS's private bytes) with the CPU throttled.
-// usage: node test/browser.test.mjs [--rate 4] [--main] [--chrome path] [--hub hf|local] [model:weights ...]
+// usage: node test/browser.test.mjs [--rate 4] [--main] [--ort] [--chrome path] [--hub hf|local] [model:weights ...]
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,6 +30,8 @@ const chrome = opt('chrome', null) ?? findChrome();
 const hubMode = opt('hub', 'local');
 // Chrome cannot CPU-throttle workers, so --main runs the same engine on the (throttled) page thread instead
 const main = args.includes('--main') && args.splice(args.indexOf('--main'), 1).length > 0;
+const useOrt = args.includes('--ort') && args.splice(args.indexOf('--ort'), 1).length > 0;
+const runtime = useOrt ? 'ort' : 'wasm';
 const configs = args.length ? args : ['pico:int4', 'pico:int8', 'nano:int4', 'nano:int8'];
 
 const SHORT = 'Hello.';
@@ -74,14 +76,20 @@ for (const cfg of configs) {
       if (o.hub) opts.hub = o.hub;
       const t = performance.now();
       if (o.main) {
-        const ort = await import(ortUrl);
-        ort.env.wasm.numThreads = 1;
-        ort.env.wasm.wasmPaths = new URL('./', new URL(ortUrl, location.href)).href;
         const { KittenEngine } = await import('/dist/engine.js');
-        window.tts = await KittenEngine.load(ort, { ...opts, sessionOptions: { executionProviders: ['wasm'], enableCpuMemArena: false } });
+        if (o.useOrt) {
+          const ort = await import(ortUrl);
+          ort.env.wasm.numThreads = 1;
+          ort.env.wasm.wasmPaths = new URL('./', new URL(ortUrl, location.href)).href;
+          window.tts = await KittenEngine.load(ort, { ...opts, sessionOptions: { executionProviders: ['wasm'], enableCpuMemArena: false } });
+        } else {
+          const { createWasmOrt } = await import('/dist/wasm-ort.js');
+          const ort = await createWasmOrt();
+          window.tts = await KittenEngine.load(ort, opts);
+        }
       } else {
         const { KittenTTS } = await import('/dist/index.js');
-        window.tts = await KittenTTS.load({ ...opts, ortUrl });
+        window.tts = await KittenTTS.load(o.useOrt ? { ...opts, ortUrl } : opts);
       }
       window.run = async (text, split = 'sentence') => {
         const t0 = performance.now();
@@ -101,7 +109,7 @@ for (const cfg of configs) {
         return runs[n >> 1];
       };
       return performance.now() - t;
-    }, { model, weights, main, hub: hubMode === 'local' ? `${base}/hf` : null });
+    }, { model, weights, main, useOrt, hub: hubMode === 'local' ? `${base}/hf` : null });
     const afterLoad = peakCommitMB(pid);
     const r = await page.evaluate(async (o) => {
       await window.run('Warm up.');
@@ -116,9 +124,9 @@ for (const cfg of configs) {
     r.afterLoadMB = afterLoad;
     r.afterShortMB = afterShort;
     const peak = peakCommitMB(pid);
-    results.push({ cfg, rate, thread: main ? 'main' : 'worker', ...r, baselineMB: baseline, peakMB: peak });
+    results.push({ cfg, rate, thread: main ? 'main' : 'worker', runtime, ...r, baselineMB: baseline, peakMB: peak });
     const f = (x) => `${x.first.toFixed(0)} ms first / ${x.ms.toFixed(0)} ms total, ${x.audioS.toFixed(2)} s audio, RTF ${x.rtf.toFixed(3)}`;
-    console.log(`${cfg} @${rate}x ${main ? 'main thread' : 'worker'}  load ${(r.loadMs / 1000).toFixed(1)} s | short: ${f(r.short)} | 12 words: ${f(r.twelve)} | `
+    console.log(`${cfg} @${rate}x ${main ? 'main thread' : 'worker'} (${runtime})  load ${(r.loadMs / 1000).toFixed(1)} s | short: ${f(r.short)} | 12 words: ${f(r.twelve)} | `
       + `paragraph, ${r.long.chunks} sentences: ${f(r.long)} | paragraph, split 'model' (${r.longModel.chunks} chunk): ${f(r.longModel)}\n`
       + `  renderer peak commit MB: blank page ${baseline.toFixed(0)}, loaded ${r.afterLoadMB.toFixed(0)}, after short+12 words ${r.afterShortMB.toFixed(0)}, `
       + `after paragraph by sentence ${r.afterSentencesMB.toFixed(0)}, after paragraph in one chunk ${peak.toFixed(0)}`);
@@ -129,4 +137,4 @@ for (const cfg of configs) {
 }
 server.close();
 fs.mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
-fs.writeFileSync(new URL(`./out/browser-${rate}x-${main ? 'main' : 'worker'}.json`, import.meta.url), JSON.stringify(results, null, 1));
+fs.writeFileSync(new URL(`./out/browser-${rate}x-${main ? 'main' : 'worker'}-${runtime}.json`, import.meta.url), JSON.stringify(results, null, 1));
