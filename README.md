@@ -63,10 +63,22 @@ Options for `stream`/`generate`:
 - The models add random noise to their voice source, so two runs never give identical audio. That is upstream
   behaviour too.
 - Peak memory is far above the 40–50 MB native figure. In desktop Chrome, the renderer process peaks at about
-  320–350 MB with pico and 350–450 MB with nano. Most of that is onnxruntime-web: compiling its WASM, creating
+  280–350 MB with pico and 350–450 MB with nano. Most of that is onnxruntime-web: compiling its WASM, creating
   the session, and the WASM heap, which grows with the longest chunk and never shrinks. iOS browsers are not
   tested.
 - The sizes above add up to about 25 MB of downloads on first use with pico int4.
+
+## Speed
+
+These are desktop Chrome timings with the CPU throttled 4×, as a rough stand-in for a phone. The engine ran on
+the main thread, because Chrome cannot throttle workers.
+
+| model | first audio, "Hello." | first audio, 12 words | first sentence of a 4-sentence paragraph | real-time factor |
+|---|---|---|---|---|
+| pico | 0.6 s | 1.7 s | 2.4 s | 0.5–0.7 |
+| nano | 1.3 s | 3.9 s | 5.3 s | 1.0–1.2 |
+
+int4 and int8 run at the same speed. int4 is half the download.
 
 ## Tests
 
