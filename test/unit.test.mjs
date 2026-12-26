@@ -73,6 +73,15 @@ for (const [text, expectedChunks] of [
   assert.equal(chunks.length, expectedChunks, JSON.stringify({ text, chunks }));
 }
 
+// Malformed or huge numbers (on which the Python reference raises) must not abort the whole call
+for (const text of [
+  'It was 1..5°F.', '1.2.°C', '..5.5°F', 'The 1' + '0'.repeat(308) + 'th time.',
+  'Note: 1' + '0'.repeat(308) + ' then.', 'Cost: $' + '9'.repeat(400) + ' total.',
+]) {
+  const chunks = await fe.phonemize(`${text} Then we go on.`, 'sentence');
+  assert.ok(chunks.join(' ').includes('ɡˌO ˌɔn'), JSON.stringify({ text: text.slice(0, 40), chunks }));
+}
+
 // Lazy streaming must not trigger loadFallback before reaching an OOV sentence
 let fallbackCalls = 0;
 const lazyFe = new EnglishFrontend({

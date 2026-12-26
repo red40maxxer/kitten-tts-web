@@ -10,7 +10,13 @@ function sub(s, rx, fn) {
     return s.replace(rx, (match, ...rest) => {
         const whole = rest[rest.length - 1];
         const offset = rest[rest.length - 2];
-        return fn(match, rest.slice(0, -2), offset, whole);
+        // Python raises on malformed or huge numbers ("1..5°F"); keep the match as written and carry on.
+        try {
+            return fn(match, rest.slice(0, -2), offset, whole);
+        }
+        catch {
+            return match;
+        }
     });
 }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',

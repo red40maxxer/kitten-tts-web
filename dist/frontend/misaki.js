@@ -464,8 +464,14 @@ export class Lexicon {
         if (ps !== null)
             return [applyStress(this.appendCurrency(ps, tk.currency), tk.stress), rating];
         if (Lexicon.isNumber(word, tk.isHead)) {
-            const [nps, nr] = this.getNumber(word, tk.currency, tk.isHead, tk.numFlags);
-            return [applyStress(nps, tk.stress), nr];
+            let num;
+            try {
+                num = this.getNumber(word, tk.currency, tk.isHead, tk.numFlags);
+            }
+            catch {
+                return NONE; // too big for num2words (Python raises): the fallback reads it digit by digit
+            }
+            return [applyStress(num[0], tk.stress), num[1]];
         }
         return NONE;
     }

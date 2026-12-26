@@ -17,7 +17,12 @@ function sub(s: string, rx: RegExp, fn: Replacer): string {
   return s.replace(rx, (match: string, ...rest: unknown[]) => {
     const whole = rest[rest.length - 1] as string;
     const offset = rest[rest.length - 2] as number;
-    return fn(match, rest.slice(0, -2) as Groups, offset, whole);
+    // Python raises on malformed or huge numbers ("1..5°F"); keep the match as written and carry on.
+    try {
+      return fn(match, rest.slice(0, -2) as Groups, offset, whole);
+    } catch {
+      return match;
+    }
   });
 }
 
